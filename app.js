@@ -90,7 +90,7 @@ function renderGrid(colors) {
      lockBtn.style.color = metaColor;
 
     function updateLockButton() {
-      lockBtn.innerHTML = lockIconSVG(color.locked);
+      lockBtn.innerHTML = lockIcon(color.locked);
       lockBtn.setAttribute('aria-label', color.locked ? 'Desanclar color' : 'Anclar color');
       lockBtn.title = color.locked ? '' : 'Anclar color';
     }
