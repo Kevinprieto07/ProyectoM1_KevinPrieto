@@ -5,7 +5,7 @@
 }
 
 body{
-    font-family: Arial, sans-serif;
+    font-family: system-ui, sans-serif;
 }
 
 .navbar {
@@ -18,6 +18,23 @@ body{
 .info { 
     padding: 1.5rem 2rem;
     text-align: center;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+#color-count,
+#color-format {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
 }
 
 #generate-btn {
@@ -36,12 +53,33 @@ body{
 }
 
 .palette-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  display: flex;
   min-height: 60vh;
 }
 
 .color-box {
+  position: relative;
+  flex: 1;
   min-height: 200px;
 }
 
+.color-code {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  font-family: monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+
+@media (max-width: 700px) {
+    .palette-grid {
+        flex-direction: column;
+    }
+
+    .color-box {
+        min-height: 80px;
+    }
+} 
